@@ -12,7 +12,7 @@
     <File Path="Directory.Packages.props" />
   </Folder>
   <Folder Name="/iac/">
-    <Project Path="iac/Microstore.AppHost/Microstore.AppHost.csproj" Id="91b4091f-3afa-4aaf-83bd-31a94f9440ab" />
+    <Project Path="iac/microstore.AppHost/Microstore.AppHost.csproj" Id="91b4091f-3afa-4aaf-83bd-31a94f9440ab" />
   </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/Basket/">

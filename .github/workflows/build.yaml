@@ -29,9 +29,10 @@ jobs:
     - name: Check path
       run: | 
           pwd
-          ls -l
-          ls -l microstore/microstore
-          ls -l microstore/microstore/Microstore.slnx
+          echo "ls -l /home/runner/work/microstore/microstore/Microstore.slnx"
+          ls -l /home/runner/work/microstore/microstore/Microstore.slnx
+          echo "ls -l /home/runner/work/microstore/microstore/iac"
+          ls -l /home/runner/work/microstore/microstore/iac
     - name: Restore dependencies
       run: dotnet restore /home/runner/work/microstore/microstore/Microstore.slnx
     - name: Build
