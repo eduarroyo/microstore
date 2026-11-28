@@ -14,7 +14,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20251115114532_fix-nullables")]
-    partial class fixnullables
+    partial class FixNullables
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

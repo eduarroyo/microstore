@@ -5,7 +5,7 @@
 namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class fixnullables : Migration
+    public partial class FixNullables : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

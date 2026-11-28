@@ -1,0 +1,34 @@
+<Solution>
+  <Folder Name="/ApiGateways/">
+    <Project Path="src/ApiGateways/Microstore.ApiGateways.YarpApiGateway/Microstore.ApiGateways.YarpApiGateway.csproj" />
+  </Folder>
+  <Folder Name="/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/BuildingBlocks/BuildingBlocks.csproj" />
+    <Project Path="src/BuildingBlocks/Messaging/BuildingBlocks.Messaging.csproj" />
+    <Project Path="src/BuildingBlocks/Microstore.ServiceDefaults/Microstore.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Elementos de la solución/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/iac/">
+    <Project Path="iac/Microstore.AppHost/Microstore.AppHost.csproj" Id="91b4091f-3afa-4aaf-83bd-31a94f9440ab" />
+  </Folder>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Basket/">
+    <Project Path="src/Services/Basket/Microstore.Service.BasketApi/Microstore.Service.BasketApi.csproj" />
+  </Folder>
+  <Folder Name="/Services/Catalog/">
+    <Project Path="src/Services/Catalog/Microstore.Services.CatalogApi/Microstore.Services.CatalogApi.csproj" />
+  </Folder>
+  <Folder Name="/Services/Discount/">
+    <Project Path="src/Services/Discount/Microstore.Service.DiscountGrpc/Microstore.Service.DiscountGrpc.csproj" />
+  </Folder>
+  <Folder Name="/Services/Ordering/">
+    <Project Path="src/Services/Ordering/Microstore.Service.OrderingApi/Microstore.Service.OrderingApi.csproj" />
+    <Project Path="src/Services/Ordering/Microstore.Service.OrderingApplication/Microstore.Service.OrderingApplication.csproj" />
+    <Project Path="src/Services/Ordering/Microstore.Service.OrderingDomain/Microstore.Service.OrderingDomain.csproj" />
+    <Project Path="src/Services/Ordering/Microstore.Service.OrderingInfrastructure/Microstore.Service.OrderingInfrastructure.csproj" />
+  </Folder>
+  <Folder Name="/WebApps/" />
+</Solution>

@@ -1,3 +1,5 @@
+using Aspire.Hosting.Dotnet;
+
 var builder = DistributedApplication.CreateBuilder(args);
 
 IResourceBuilder<ParameterResource> postgresUser = builder.AddParameterFromConfiguration("POSTGRESUSER", "POSTGRESUSER", secret: true);
@@ -27,15 +29,22 @@ IResourceBuilder<RedisResource> redis = builder.AddRedis("RedisCache")
     .WithLifetime(ContainerLifetime.Persistent)
     .WithHostPort(6379);
 
-builder.AddProject<Projects.Microstore_Services_CatalogApi>("microstore-services-catalogapi")
+string servicesBasePath = Path.Combine("..", "..", "src", "Services");
+string catalogServicePath = Path.Combine(servicesBasePath, "Catalog", "Microstore.Services.CatalogApi", "Microstore.Services.CatalogApi.csproj");
+IResourceBuilder<DotnetProjectResource> catalogApi = builder
+    .AddDotnetProject("microstore-services-catalogapi", catalogServicePath)
     .WithReference(catalogDatabase)
     .WaitFor(catalogDatabase);
 
-IResourceBuilder<ProjectResource> discountGrpc = builder.AddProject<Projects.Microstore_Service_DiscountGrpc>("microstore-service-discountgrpc")
+string discountGrpcServicePath = Path.Combine(servicesBasePath, "Discount", "Microstore.Service.DiscountGrpc", "Microstore.Service.DiscountGrpc.csproj");
+IResourceBuilder<DotnetProjectResource> discountGrpc = builder
+    .AddDotnetProject("microstore-service-discountgrpc", discountGrpcServicePath)
     .WithEnvironment("ConnectionStrings:DiscountsDatabase", "Data Source=discounts.db")
     .WithEndpoint(port: 8080, targetPort: 9080, "grpc");
 
-IResourceBuilder<ProjectResource> basketApi = builder.AddProject<Projects.Microstore_Service_BasketApi>("microstore-service-basketapi")
+string basketServicePath = Path.Combine(servicesBasePath, "Basket", "Microstore.Service.BasketApi", "Microstore.Service.BasketApi.csproj");
+IResourceBuilder <DotnetProjectResource> basketApi = builder
+    .AddDotnetProject("microstore-service-basketapi", basketServicePath)
     .WithReference(redis)
     .WithReference(discountGrpc)
     .WithReference(rabbitMq)
@@ -44,13 +53,17 @@ IResourceBuilder<ProjectResource> basketApi = builder.AddProject<Projects.Micros
     .WaitFor(rabbitMq)
     .WaitFor(basketDatabase);
 
-IResourceBuilder<ProjectResource> orderingApi = builder.AddProject<Projects.Microstore_Service_OrderingApi>("microstore-service-orderingapi")
+string orderingServicePath = Path.Combine(servicesBasePath, "Ordering", "Microstore.Service.OrderingApi", "Microstore.Service.OrderingApi.csproj");
+IResourceBuilder<DotnetProjectResource> orderingApi = builder
+    .AddDotnetProject("microstore-service-orderingapi", orderingServicePath)
     .WithReference(rabbitMq)
     .WithReference(orderingDb)
     .WaitFor(rabbitMq)
     .WaitFor(orderingDb);
 
-IResourceBuilder<ProjectResource> apiGateway = builder.AddProject<Projects.Microstore_ApiGateways_YarpApiGateway>("microstore-apigateway")
+string yarpApiGatewayServicePath = Path.Combine("..", "..", "src", "ApiGateways", "Microstore.ApiGateways.YarpApiGateway", "Microstore.ApiGateways.YarpApiGateway.csproj");
+IResourceBuilder <DotnetProjectResource> apiGateway = builder
+    .AddDotnetProject("microstore-apigateway", yarpApiGatewayServicePath)
     .WithReference(basketApi)
     .WithReference(orderingApi)
     .WithReference(catalogDatabase)
@@ -58,4 +71,4 @@ IResourceBuilder<ProjectResource> apiGateway = builder.AddProject<Projects.Micro
     .WaitFor(orderingApi)
     .WaitFor(catalogDatabase);
 
-builder.Build().Run();
+await builder.Build().RunAsync();
