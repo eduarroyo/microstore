@@ -30,7 +30,7 @@ jobs:
       run: | 
           pwd
           ls -l
-          ls -l microstore/Microstore.slnx
+          ls -l microstore
     - name: Restore dependencies
       run: dotnet restore ./microstore/Microstore.slnx
     - name: Build
