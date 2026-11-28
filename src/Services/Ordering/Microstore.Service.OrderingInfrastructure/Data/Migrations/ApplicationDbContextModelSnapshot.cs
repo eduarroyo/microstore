@@ -18,7 +18,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.2")
+                .HasAnnotation("ProductVersion", "10.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -55,7 +55,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Customers", (string)null);
+                    b.ToTable("Customers");
                 });
 
             modelBuilder.Entity("Microstore.Service.OrderingDomain.Models.Order", b =>
@@ -87,7 +87,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(18,2)");
 
-                    b.ComplexProperty<Dictionary<string, object>>("BillingAddress", "Microstore.Service.OrderingDomain.Models.Order.BillingAddress#Address", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "BillingAddress", "Microstore.Service.OrderingDomain.Models.Order.BillingAddress#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -102,6 +102,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
                                 .HasColumnType("nvarchar(50)");
 
                             b1.Property<string>("EmailAddress")
+                                .IsRequired()
                                 .HasMaxLength(50)
                                 .HasColumnType("nvarchar(50)");
 
@@ -126,7 +127,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
                                 .HasColumnType("nvarchar(5)");
                         });
 
-                    b.ComplexProperty<Dictionary<string, object>>("OrderName", "Microstore.Service.OrderingDomain.Models.Order.OrderName#OrderName", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "OrderName", "Microstore.Service.OrderingDomain.Models.Order.OrderName#OrderName", b1 =>
                         {
                             b1.IsRequired();
 
@@ -137,7 +138,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
                                 .HasColumnName("OrderName");
                         });
 
-                    b.ComplexProperty<Dictionary<string, object>>("Payment", "Microstore.Service.OrderingDomain.Models.Order.Payment#Payment", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Payment", "Microstore.Service.OrderingDomain.Models.Order.Payment#Payment", b1 =>
                         {
                             b1.IsRequired();
 
@@ -165,7 +166,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
                                 .HasColumnType("int");
                         });
 
-                    b.ComplexProperty<Dictionary<string, object>>("ShippingAddress", "Microstore.Service.OrderingDomain.Models.Order.ShippingAddress#Address", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "ShippingAddress", "Microstore.Service.OrderingDomain.Models.Order.ShippingAddress#Address", b1 =>
                         {
                             b1.IsRequired();
 
@@ -180,6 +181,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
                                 .HasColumnType("nvarchar(50)");
 
                             b1.Property<string>("EmailAddress")
+                                .IsRequired()
                                 .HasMaxLength(50)
                                 .HasColumnType("nvarchar(50)");
 
@@ -208,7 +210,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
 
                     b.HasIndex("CustomerId");
 
-                    b.ToTable("Orders", (string)null);
+                    b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("Microstore.Service.OrderingDomain.Models.OrderItem", b =>
@@ -246,7 +248,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderItems", (string)null);
+                    b.ToTable("OrderItems");
                 });
 
             modelBuilder.Entity("Microstore.Service.OrderingDomain.Models.Product", b =>
@@ -276,7 +278,7 @@ namespace Microstore.Service.OrderingInfrastructure.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Products", (string)null);
+                    b.ToTable("Products");
                 });
 
             modelBuilder.Entity("Microstore.Service.OrderingDomain.Models.Order", b =>

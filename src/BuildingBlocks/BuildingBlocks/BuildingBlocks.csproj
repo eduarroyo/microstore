@@ -1,16 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="MediatR" />
     <PackageReference Include="Mapster" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
-    <PackageReference Include="FluentValidation.AspNetCore" />
     <PackageReference Include="FluentValidation" />
     <PackageReference Include="Carter" />
     <PackageReference Include="Microsoft.FeatureManagement.AspNetCore" />

@@ -1,14 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>5355f83c-68fa-40c8-af46-bd12857c0f8e</UserSecretsId>
-    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-    <DockerfileContext>..\..\..</DockerfileContext>
-    <DockerComposeProjectPath>..\..\..\docker-compose.dcproj</DockerComposeProjectPath>
-  </PropertyGroup>
+	<PropertyGroup>
+		<UserSecretsId>5355f83c-68fa-40c8-af46-bd12857c0f8e</UserSecretsId>
+	</PropertyGroup>
 
   <ItemGroup>
 	<PackageReference Include="AspNetCore.HealthChecks.SqlServer" />
@@ -25,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Microstore.ServiceDefaults\Microstore.ServiceDefaults.csproj" />
     <ProjectReference Include="..\Microstore.Service.OrderingApplication\Microstore.Service.OrderingApplication.csproj" />
     <ProjectReference Include="..\Microstore.Service.OrderingInfrastructure\Microstore.Service.OrderingInfrastructure.csproj" />
   </ItemGroup>

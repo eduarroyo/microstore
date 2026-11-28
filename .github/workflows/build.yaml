@@ -17,22 +17,28 @@ jobs:
 
     defaults:
       run:
-        working-directory: /home/runner/work/microstore/microstore
+        working-directory: /home/runner/work
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 9.0.x
+        dotnet-version: 11.0.x
     - name: Check path
       run: | 
+          echo "pwd"
           pwd
-          ls -l
+          echo "ls -l /home/runner/work/microstore/microstore/Microstore.slnx"
+          ls -l /home/runner/work/microstore/microstore/Microstore.slnx
+          echo "ls -l /home/runner/work/microstore/microstore/iac"
+          ls -l /home/runner/work/microstore/microstore/iac
+          echo "ls -l /home/runner/work/microstore/microstore/iac/Microstore.AppHost"
+          ls -l /home/runner/work/microstore/microstore/iac/Microstore.AppHost
     - name: Restore dependencies
-      run: dotnet restore ./src/microstore.sln
+      run: dotnet restore /home/runner/work/microstore/microstore/Microstore.slnx
     - name: Build
-      run: dotnet build --no-restore ./src/microstore.sln
+      run: dotnet build --no-restore /home/runner/work/microstore/microstore/Microstore.slnx
     - name: Test
-      run: dotnet test --no-build --verbosity normal ./src/microstore.sln
+      run: dotnet test --no-build --verbosity normal /home/runner/work/microstore/microstore/Microstore.slnx
