@@ -17,7 +17,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: /home/runner/work/microstore/microstore
+        working-directory: /home/runner/work/microstore
 
     steps:
     - name: Checkout
