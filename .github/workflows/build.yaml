@@ -30,10 +30,10 @@ jobs:
       run: | 
           pwd
           ls -l
-          ls -l microstore
+          ls -l microstore/microstore
     - name: Restore dependencies
-      run: dotnet restore ./microstore/Microstore.slnx
+      run: dotnet restore ./microstore/microstore/Microstore.slnx
     - name: Build
-      run: dotnet build --no-restore ./microstore/Microstore.slnx
+      run: dotnet build --no-restore ./microstore/microstore/Microstore.slnx
     - name: Test
-      run: dotnet test --no-build --verbosity normal ./microstore/Microstore.slnx
+      run: dotnet test --no-build --verbosity normal ./microstore/microstore/Microstore.slnx
