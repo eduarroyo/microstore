@@ -28,11 +28,14 @@ jobs:
         dotnet-version: 11.0.x
     - name: Check path
       run: | 
+          echo "pwd"
           pwd
           echo "ls -l /home/runner/work/microstore/microstore/Microstore.slnx"
           ls -l /home/runner/work/microstore/microstore/Microstore.slnx
           echo "ls -l /home/runner/work/microstore/microstore/iac"
           ls -l /home/runner/work/microstore/microstore/iac
+          echo "ls -l /home/runner/work/microstore/microstore/iac/Microstore.AppHost"
+          ls -l /home/runner/work/microstore/microstore/iac/Microstore.AppHost
     - name: Restore dependencies
       run: dotnet restore /home/runner/work/microstore/microstore/Microstore.slnx
     - name: Build
