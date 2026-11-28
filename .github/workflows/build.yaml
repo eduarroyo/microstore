@@ -31,8 +31,8 @@ jobs:
           pwd
           ls -l
     - name: Restore dependencies
-      run: dotnet restore ./microstore.slnx
+      run: dotnet restore ./microstore/microstore.slnx
     - name: Build
-      run: dotnet build --no-restore ./microstore.slnx
+      run: dotnet build --no-restore ./microstore/microstore.slnx
     - name: Test
-      run: dotnet test --no-build --verbosity normal ./microstore.slnx
+      run: dotnet test --no-build --verbosity normal ./microstore/microstore.slnx
