@@ -18,10 +18,6 @@ app.MapDefaultEndpoints();
 
 // Configure the HTTP request pipeline.
 app.UseApiServices();
-
-if(app.Environment.IsDevelopment())
-{
-    await app.InitialiseDatabaseAsync();
-}
+await app.InitialiseDatabaseAsync();
 
 app.Run();

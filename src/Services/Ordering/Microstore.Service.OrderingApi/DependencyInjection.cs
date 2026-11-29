@@ -12,6 +12,7 @@ public static class DependencyInjection
         services.AddExceptionHandler<CustomExceptionHandler>();
         services.AddHealthChecks()
             .AddSqlServer(configuration.GetConnectionString("OrderingDatabase")!);
+        services.AddOpenApi();
         return services;
     }
 
@@ -27,6 +28,7 @@ public static class DependencyInjection
                 ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
             }
         );
+        application.MapOpenApi();
         return application;
     }
 }

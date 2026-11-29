@@ -57,16 +57,13 @@ app.MapDefaultEndpoints();
 
 // Configure the HTTP request pipeline
 app.MapCarter();
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.UseSwaggerUI(setup => setup.SwaggerEndpoint("/openapi/v1.json", "Basket API"));
-}
 
 app.UseHealthChecks("/health",
     new HealthCheckOptions
     {
         ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
     });
+
+app.MapOpenApi();
 
 app.Run();

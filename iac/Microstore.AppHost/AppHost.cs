@@ -64,9 +64,9 @@ IResourceBuilder<DotnetProjectResource> orderingApi = builder
 string yarpApiGatewayServicePath = Path.Combine("..", "..", "src", "ApiGateways", "Microstore.ApiGateways.YarpApiGateway", "Microstore.ApiGateways.YarpApiGateway.csproj");
 IResourceBuilder <DotnetProjectResource> apiGateway = builder
     .AddDotnetProject("microstore-apigateway", yarpApiGatewayServicePath)
-    .WithReference(basketApi)
-    .WithReference(orderingApi)
-    .WithReference(catalogDatabase)
+    .WithEnvironment("ReverseProxy__Clusters__catalog-cluster__Destinations__default__Address", catalogApi.GetEndpoint("https"))
+    .WithEnvironment("ReverseProxy__Clusters__basket-cluster__Destinations__default__Address", basketApi.GetEndpoint("https"))
+    .WithEnvironment("ReverseProxy__Clusters__ordering-cluster__Destinations__default__Address", orderingApi.GetEndpoint("https"))
     .WaitFor(basketApi)
     .WaitFor(orderingApi)
     .WaitFor(catalogDatabase);

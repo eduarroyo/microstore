@@ -48,10 +48,6 @@ app.UseHealthChecks("/health",
 
 app.UseExceptionHandler(options => { });
 
-if(app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.UseSwaggerUI(setup => setup.SwaggerEndpoint("/openapi/v1.json", "Catalog API"));
-}
+app.MapOpenApi();
 
 app.Run();
