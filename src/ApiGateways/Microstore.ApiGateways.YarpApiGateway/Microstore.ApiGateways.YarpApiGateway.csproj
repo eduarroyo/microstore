@@ -9,6 +9,7 @@
     <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" />
     <PackageReference Include="MMLib.OpenApiForYarp" />
     <PackageReference Include="MMLib.OpenApiForYarp.Scalar" />
+    <PackageReference Include="MMLib.OpenApiForYarp.SwaggerUI" />
     <PackageReference Include="Yarp.ReverseProxy" />
   </ItemGroup>
 

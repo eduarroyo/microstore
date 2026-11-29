@@ -30,6 +30,7 @@ app.UseRateLimiter();
 app.MapReverseProxy();
 app.MapOpenApiForYarp();
 app.MapScalarForYarp();
+app.MapSwaggerUIForYarp();
 
 app.Run();
 
