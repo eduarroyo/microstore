@@ -3,10 +3,14 @@ using Microsoft.AspNetCore.RateLimiting;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
+builder.Services.AddServiceDiscovery();
 
 // Add services to the container
 builder.Services.AddReverseProxy()
-    .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
+    .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"))
+    .AddServiceDiscoveryDestinationResolver()
+    .AddOpenApiForYarp()
+    .AddDocumentTransformer<GatewayServerTransformer>();
 
 builder.Services.AddRateLimiter(rateLimiterOptions =>
 {
@@ -24,5 +28,8 @@ app.MapDefaultEndpoints();
 // Configure the HTTP request pipeline
 app.UseRateLimiter();
 app.MapReverseProxy();
+app.MapOpenApiForYarp();
+app.MapScalarForYarp();
 
 app.Run();
+
