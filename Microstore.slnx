@@ -16,6 +16,9 @@
     <File Path="LICENSE" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/Elementos de la solución/.githooks/">
+    <File Path=".githooks/pre-commit" />
+  </Folder>
   <Folder Name="/Elementos de la solución/.github/">
     <File Path=".gitattributes" />
   </Folder>
