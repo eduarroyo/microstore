@@ -33,7 +33,7 @@ public class DispatchDomainEventsInterceptor
 
         IEnumerable<IAggregate> aggregates = context.ChangeTracker
             .Entries<IAggregate>()
-            .Where(x => x.Entity.DomainEvents.Any())
+            .Where(x => x.Entity.DomainEvents.Count != 0)
             .Select(x => x.Entity);
 
         List<IDomainEvent> domainEvents = aggregates
