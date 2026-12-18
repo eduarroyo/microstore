@@ -16,7 +16,9 @@
     <File Path="LICENSE" />
     <File Path="README.md" />
   </Folder>
-  <Folder Name="/Elementos de la solución/.github/" />
+  <Folder Name="/Elementos de la solución/.github/">
+    <File Path=".gitattributes" />
+  </Folder>
   <Folder Name="/Elementos de la solución/.github/workfows/">
     <File Path=".github/workflows/build.yaml" />
   </Folder>
