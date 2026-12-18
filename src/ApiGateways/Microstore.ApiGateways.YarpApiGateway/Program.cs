@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.RateLimiting;
+using Microstore.ApiGateways.YarpApiGateway;
 
 var builder = WebApplication.CreateBuilder(args);
 
