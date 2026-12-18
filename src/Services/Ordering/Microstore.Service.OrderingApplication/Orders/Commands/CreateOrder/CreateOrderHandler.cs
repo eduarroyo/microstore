@@ -21,7 +21,7 @@ public class CreateOrderHandler
         return new CreateOrderResult(order.Id.Value);
     }
 
-    private Order CreateNewOrder(OrderDto orderDto)
+    private static Order CreateNewOrder(OrderDto orderDto)
     {
         Address shippingAddres = Address.Of
         (

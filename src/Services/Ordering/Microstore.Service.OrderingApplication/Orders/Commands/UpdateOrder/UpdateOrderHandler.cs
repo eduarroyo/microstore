@@ -25,7 +25,7 @@ public class UpdateOrderHandler
         return new UpdateOrderResult(true);
     }
 
-    private void UpdateOrderWithNewValues(Order original, OrderDto orderDto)
+    private static void UpdateOrderWithNewValues(Order original, OrderDto orderDto)
     {
         Address shippingAddres = Address.Of
         (

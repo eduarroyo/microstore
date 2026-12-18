@@ -26,7 +26,7 @@ public partial class BasketCheckoutEventHandler
         await sender.Send(command);
     }
 
-    private CreateOrderCommand MapToCreateOrderCommand(BasketCheckoutEvent message)
+    private static CreateOrderCommand MapToCreateOrderCommand(BasketCheckoutEvent message)
     {
         AddressDto addressDto = new
         (
