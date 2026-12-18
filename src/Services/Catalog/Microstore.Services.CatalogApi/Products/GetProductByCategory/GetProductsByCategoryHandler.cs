@@ -12,7 +12,7 @@ public class GetProductsByCategoryQueryHandler
     {
         IEnumerable<Product> products = await session.Query<Product>()
             .Where(p => p.Category.Contains(query.Category))
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
         return new GetProductsByCategoryResult(products);
     }
 }

@@ -24,7 +24,7 @@ public class ValidationBehaviour<TRequest, TResponse>
             throw new ValidationException(failures);
         }
 
-        return await next();
+        return await next(cancellationToken);
 
     }
 }

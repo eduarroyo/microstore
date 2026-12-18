@@ -11,7 +11,7 @@ public class CheckoutBasketHandler
     public async Task<CheckoutBasketResult> Handle(CheckoutBasketCommand command, CancellationToken cancellationToken)
     {
         // Get existing basket with total price
-        ShoppingCart basket = await Repository.GetBasket(command.BasketCheckoutDto.UserName);
+        ShoppingCart basket = await Repository.GetBasket(command.BasketCheckoutDto.UserName, cancellationToken);
         if (basket == null)
         {
             return new CheckoutBasketResult(false);
@@ -22,10 +22,10 @@ public class CheckoutBasketHandler
         eventMessage.TotalPrice = basket.TotalPrice;
 
         // Send basket checkout event to rabbitMq using masstransit
-        await publishEndpoint.Publish(eventMessage.Adapt<BasketCheckoutEvent>());
+        await publishEndpoint.Publish(eventMessage.Adapt<BasketCheckoutEvent>(), cancellationToken);
 
         // delete the basket
-        _ = await Repository.DeleteBasket(command.BasketCheckoutDto.UserName);
+        _ = await Repository.DeleteBasket(command.BasketCheckoutDto.UserName, cancellationToken);
 
         return new CheckoutBasketResult(true);
     }
