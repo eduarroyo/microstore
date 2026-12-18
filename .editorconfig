@@ -77,4 +77,8 @@ dotnet_style_qualification_for_event = false:suggestion
 # Diagnostics
 # ------------------------------------------------------------
 
-# No additional diagnostic severity overrides yet.
+# Disable CA1014: Mark assemblies with CLSCompliant
+dotnet_diagnostic.CA1014.severity = none
+
+# Disable CA1711: Identifiers should not have incorrect suffix. Allow "EventHandler" suffix for classes
+dotnet_diagnostic.CA1711.severity = none
