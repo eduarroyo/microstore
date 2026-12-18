@@ -3,13 +3,25 @@ using Microstore.Service.OrderingApplication.Orders.Commands.CreateOrder;
 
 namespace Microstore.Service.OrderingApplication.Orders.EventHandlers.Integration;
 
-public class BasketCheckoutEventHandler
+public partial class BasketCheckoutEventHandler
     (ISender sender, ILogger<BasketCheckoutEventHandler> logger)
     : IConsumer<BasketCheckoutEvent>
 {
+    [LoggerMessage
+    (
+        EventId = 1,
+        Level = LogLevel.Information,
+        Message = "Integration Event handled: {IntegrationEvent}"
+    )]
+    private static partial void LogIntegrationEventHandled
+    (
+        ILogger logger,
+        Guid integrationEvent
+    );
+
     public async Task Consume(ConsumeContext<BasketCheckoutEvent> context)
     {
-        logger.LogInformation("Integration Event handled: {IntegrationEvent}", context.Message.Id);
+        LogIntegrationEventHandled(logger, context.Message.Id);
         CreateOrderCommand command = MapToCreateOrderCommand(context.Message);
         await sender.Send(command);
     }

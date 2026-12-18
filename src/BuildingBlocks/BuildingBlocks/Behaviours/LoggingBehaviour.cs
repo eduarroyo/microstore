@@ -4,33 +4,69 @@ using System.Diagnostics;
 
 namespace BuildingBlocks.Behaviours;
 
-public class LoggingBehaviour<TRequest, TResponse>
+public partial class LoggingBehaviour<TRequest, TResponse>
     (ILogger<LoggingBehaviour<TRequest, TResponse>> logger)
     : IPipelineBehavior<TRequest, TResponse>
     where TRequest : notnull, IRequest<TResponse>
     where TResponse : notnull
 {
+    [LoggerMessage
+    (
+        EventId = 1,
+        Level = LogLevel.Information,
+        Message = "[START] Handle request={RequestType} - Response={ResponseType} - RequestData={Request}"
+    )]
+    private static partial void LogStartRequest
+    (
+        ILogger logger,
+        Type requestType,
+        Type responseType,
+        TRequest request
+    );
+
+    [LoggerMessage
+    (
+        EventId = 2,
+        Level = LogLevel.Information,
+        Message = "[END] Handled {ResponseType} with {Response}"
+    )]
+    private static partial void LogEndRequest
+    (
+        ILogger logger,
+        Type responseType,
+        TResponse response
+    );
+
+    [LoggerMessage
+    (
+        EventId = 3,
+        Level = LogLevel.Warning,
+        Message = "[PERFORMANCE] The request {RequestType} took {TimeTaken} seconds"
+    )]
+    private static partial void LogPerformanceWarning
+    (
+        ILogger logger,
+        Type requestType,
+        TimeSpan timeTaken
+    );
+
     public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
     {
-        logger.LogInformation("[START] Handle request={Request} - Response={Response} - RequestData={Request}",
-            typeof(TRequest).Name, typeof(TResponse).Name, request);
+        LogStartRequest(logger, typeof(TRequest), typeof(TResponse), request);
 
         var timer = new Stopwatch();
         timer.Start();
 
-        var response = await next();
+        TResponse response = await next(cancellationToken);
 
         timer.Stop();
-        var timeTaken = timer.Elapsed;
+        TimeSpan timeTaken = timer.Elapsed;
         if (timeTaken.Seconds > 3)
         {
-            logger.LogWarning("[PERFORMANCE] The request {Request} took {TimeTaken} seconds",
-                typeof(TRequest).Name, timeTaken.Seconds);
+            LogPerformanceWarning(logger, typeof(TRequest), timeTaken);
         }
 
-        logger.LogInformation("[END] Handled {Request} with {Response}",
-            typeof(TRequest).Name, typeof(TResponse).Name);
-
+        LogEndRequest(logger, typeof(TResponse), response);
         return response;
     }
 }
