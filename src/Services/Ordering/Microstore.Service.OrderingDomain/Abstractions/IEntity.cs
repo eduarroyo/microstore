@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingDomain.Abstractions;
+namespace Microstore.Service.OrderingDomain.Abstractions;
 
 public interface IEntity<T> : IEntity
 {

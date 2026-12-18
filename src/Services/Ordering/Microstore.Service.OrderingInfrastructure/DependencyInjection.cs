@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingInfrastructure;
+namespace Microstore.Service.OrderingInfrastructure;
 
 public static class DependencyInjection
 {

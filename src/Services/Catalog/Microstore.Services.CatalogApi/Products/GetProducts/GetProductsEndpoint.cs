@@ -1,4 +1,4 @@
-﻿namespace Microstore.Services.CatalogApi.Products.GetProducts;
+namespace Microstore.Services.CatalogApi.Products.GetProducts;
 
 public record GetProductsRequest(int? PageNumber = 1, int? PageSize = 10);
 public record GetProductsResponse(IEnumerable<Product> Products);

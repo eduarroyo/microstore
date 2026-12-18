@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingDomain.ValueObjects;
+namespace Microstore.Service.OrderingDomain.ValueObjects;
 
 public record Payment
 {
@@ -6,17 +6,17 @@ public record Payment
     public string CardNumber { get; } = default!;
     public string Expiration { get; } = default!;
     public string CVV { get; } = default!;
-    public int PaymentMethod { get;  } = default!;
+    public int PaymentMethod { get; } = default!;
 
     protected Payment()
     { }
 
     private Payment
     (
-        string cardName, 
-        string cardNumber, 
-        string expiration, 
-        string cvv, 
+        string cardName,
+        string cardNumber,
+        string expiration,
+        string cvv,
         int paymentMethod
     )
     {

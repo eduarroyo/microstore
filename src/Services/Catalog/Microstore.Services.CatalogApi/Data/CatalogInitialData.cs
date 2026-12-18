@@ -1,4 +1,4 @@
-﻿using Marten.Schema;
+using Marten.Schema;
 
 namespace Microstore.Services.CatalogApi.Data;
 
@@ -7,7 +7,7 @@ public class CatalogInitialData : IInitialData
     public async Task Populate(IDocumentStore store, CancellationToken cancellationToken)
     {
         using IDocumentSession session = store.LightweightSession();
-        if(await session.Query<Product>().AnyAsync())
+        if (await session.Query<Product>().AnyAsync())
         {
             return;
         }

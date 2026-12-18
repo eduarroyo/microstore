@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Exceptions.Handler;
+using BuildingBlocks.Exceptions.Handler;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
@@ -19,7 +19,7 @@ public static class DependencyInjection
     public static WebApplication UseApiServices(this WebApplication application)
     {
         application.MapCarter();
-        application.UseExceptionHandler(options => {  });
+        application.UseExceptionHandler(options => { });
         application.UseHealthChecks
         (
             "/health",

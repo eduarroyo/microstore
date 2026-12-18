@@ -1,4 +1,4 @@
-﻿namespace Microstore.Services.CatalogApi.Products.UpdateProduct;
+namespace Microstore.Services.CatalogApi.Products.UpdateProduct;
 
 public class UpdateProductCommandValidator : AbstractValidator<UpdateProductCommand>
 {

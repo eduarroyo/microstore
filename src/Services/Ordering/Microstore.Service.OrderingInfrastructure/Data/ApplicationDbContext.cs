@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingInfrastructure.Data;
+namespace Microstore.Service.OrderingInfrastructure.Data;
 
 public class ApplicationDbContext : DbContext, IApplicationDbContext
 {

@@ -1,4 +1,4 @@
-﻿global using BuildingBlocks.Behaviours;
+global using BuildingBlocks.Behaviours;
 global using BuildingBlocks.CQRS;
 global using BuildingBlocks.Messaging.Events;
 global using BuildingBlocks.Messaging.MassTransit;

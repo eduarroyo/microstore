@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Behaviours;
+using BuildingBlocks.Behaviours;
 using BuildingBlocks.Messaging.MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

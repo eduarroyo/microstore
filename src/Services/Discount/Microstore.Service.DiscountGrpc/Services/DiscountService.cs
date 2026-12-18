@@ -1,4 +1,4 @@
-﻿using Grpc.Core;
+using Grpc.Core;
 using Mapster;
 using Microstore.Service.DiscountGrpc.Models;
 
@@ -12,7 +12,7 @@ public class DiscountService
     {
         Coupon? coupon = await dbContext.Coupons
             .FirstOrDefaultAsync(c => c.ProductName == request.ProductName);
-        if(coupon is null)
+        if (coupon is null)
         {
             coupon = new Coupon { ProductName = "No Discount", Amount = 0, Description = "No Discount Desc" };
         }
@@ -27,7 +27,7 @@ public class DiscountService
     public override async Task<CouponModel> CreateDiscount(CreateDiscountRequest request, ServerCallContext context)
     {
         Coupon coupon = request.Coupon.Adapt<Coupon>();
-        if(coupon is null)
+        if (coupon is null)
         {
             throw new RpcException(new Status(StatusCode.InvalidArgument, "Invalid coupon"));
         }

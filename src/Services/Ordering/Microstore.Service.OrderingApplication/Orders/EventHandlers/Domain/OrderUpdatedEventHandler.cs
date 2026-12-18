@@ -1,4 +1,5 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.EventHandlers.Domain;
+namespace Microstore.Service.OrderingApplication.Orders.EventHandlers.Domain;
+
 public class OrderUpdatedEventHandler
     (ILogger<OrderUpdatedEventHandler> logger)
     : INotificationHandler<OrderUpdatedEvent>

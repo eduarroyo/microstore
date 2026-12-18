@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApi.Endpoints;
+namespace Microstore.Service.OrderingApi.Endpoints;
 
 //public record DeleteOrderRequest(Guid OrderId);
 public record DeleteOrderResponse(bool IsSuccess);

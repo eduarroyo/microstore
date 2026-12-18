@@ -1,4 +1,4 @@
-﻿namespace Microstore.Services.CatalogApi.Models;
+namespace Microstore.Services.CatalogApi.Models;
 
 public class Product
 {

@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Builder;
 
 namespace Microstore.Service.OrderingInfrastructure.Data.Extensions;
-public  static class DatabaseExtensions
+
+public static class DatabaseExtensions
 {
     public static async Task InitialiseDatabaseAsync(this WebApplication app)
     {
@@ -20,7 +21,7 @@ public  static class DatabaseExtensions
 
     private static async Task SeedCustomersAsync(ApplicationDbContext context)
     {
-        if(!await context.Customers.AnyAsync())
+        if (!await context.Customers.AnyAsync())
         {
             await context.Customers.AddRangeAsync(InitialData.Customers);
             await context.SaveChangesAsync();
@@ -29,7 +30,7 @@ public  static class DatabaseExtensions
 
     private static async Task SeedProductAsync(ApplicationDbContext context)
     {
-        if(!await context.Products.AnyAsync())
+        if (!await context.Products.AnyAsync())
         {
             await context.Products.AddRangeAsync(InitialData.Products);
             await context.SaveChangesAsync();

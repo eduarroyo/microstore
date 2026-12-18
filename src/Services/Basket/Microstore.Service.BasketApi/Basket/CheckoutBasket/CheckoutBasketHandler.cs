@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.BasketApi.Basket.CheckoutBasket;
+namespace Microstore.Service.BasketApi.Basket.CheckoutBasket;
 
 public record CheckoutBasketCommand(BasketCheckoutDto BasketCheckoutDto) : ICommand<CheckoutBasketResult>;
 public record CheckoutBasketResult(bool IsSuccess);

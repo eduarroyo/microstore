@@ -1,4 +1,5 @@
-﻿namespace Microstore.Service.OrderingApplication.Extensions;
+namespace Microstore.Service.OrderingApplication.Extensions;
+
 public static class OrderExtensions
 {
     public static IEnumerable<OrderDto> ToOrderDtoList(this IEnumerable<Order> orders)
@@ -86,7 +87,7 @@ public static class OrderExtensions
                 order.Payment.CardName!,
                 order.Payment.CardNumber,
                 order.Payment.Expiration,
-                order.Payment.CVV, 
+                order.Payment.CVV,
                 order.Payment.PaymentMethod
             ),
             Status: order.Status,

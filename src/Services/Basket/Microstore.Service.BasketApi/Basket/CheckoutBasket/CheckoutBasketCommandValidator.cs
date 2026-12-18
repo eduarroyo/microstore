@@ -1,4 +1,4 @@
-﻿
+
 namespace Microstore.Service.BasketApi.Basket.CheckoutBasket;
 
 public class CheckoutBasketCommandValidator : AbstractValidator<CheckoutBasketCommand>

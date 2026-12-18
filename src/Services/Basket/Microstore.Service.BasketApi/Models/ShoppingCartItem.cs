@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.BasketApi.Models;
+namespace Microstore.Service.BasketApi.Models;
 
 public class ShoppingCartItem
 {

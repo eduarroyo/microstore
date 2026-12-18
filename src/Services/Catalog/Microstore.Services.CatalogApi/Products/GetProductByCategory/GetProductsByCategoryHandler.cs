@@ -1,6 +1,6 @@
-﻿namespace Microstore.Services.CatalogApi.Products.GetProductsByCategory;
+namespace Microstore.Services.CatalogApi.Products.GetProductsByCategory;
 
-public record GetProductsByCategoryQuery(string Category): IQuery<GetProductsByCategoryResult>;
+public record GetProductsByCategoryQuery(string Category) : IQuery<GetProductsByCategoryResult>;
 
 public record GetProductsByCategoryResult(IEnumerable<Product> Products);
 

@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 
 namespace Microstore.Service.BasketApi.Data;
 
@@ -9,11 +9,11 @@ public class CachedBasketRepository
     public async Task<ShoppingCart> GetBasket(string userName, CancellationToken cancellationToken = default)
     {
         string? cachedJsonBasket = await Cache.GetStringAsync(userName, cancellationToken);
-        if(cachedJsonBasket is not null)
+        if (cachedJsonBasket is not null)
         {
             return JsonSerializer.Deserialize<ShoppingCart>(cachedJsonBasket)!;
         }
-        
+
         ShoppingCart basket = await Repository.GetBasket(userName, cancellationToken);
         await Cache.SetStringAsync(userName, JsonSerializer.Serialize(basket), cancellationToken);
         return basket;
@@ -28,7 +28,7 @@ public class CachedBasketRepository
 
     public async Task<bool> DeleteBasket(string userName, CancellationToken cancellationToken = default)
     {
-        if(!await Repository.DeleteBasket(userName, cancellationToken))
+        if (!await Repository.DeleteBasket(userName, cancellationToken))
         {
             return false;
         }

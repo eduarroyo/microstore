@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingDomain.Models;
+namespace Microstore.Service.OrderingDomain.Models;
 
 public class Customer : Entity<CustomerId>
 {

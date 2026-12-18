@@ -1,6 +1,6 @@
-﻿namespace Microstore.Services.CatalogApi.Products.GetProductById;
+namespace Microstore.Services.CatalogApi.Products.GetProductById;
 
-public record DeleteProductCommand(Guid Id): ICommand<DeleteProductResult>;
+public record DeleteProductCommand(Guid Id) : ICommand<DeleteProductResult>;
 
 public record DeleteProductResult(bool IsSuccess);
 

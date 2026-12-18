@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.CQRS;
+using BuildingBlocks.CQRS;
 using FluentValidation;
 using FluentValidation.Results;
 using MediatR;
@@ -19,7 +19,7 @@ public class ValidationBehaviour<TRequest, TResponse>
             .SelectMany(r => r.Errors)
             .ToList();
 
-        if(failures.Any())
+        if (failures.Any())
         {
             throw new ValidationException(failures);
         }

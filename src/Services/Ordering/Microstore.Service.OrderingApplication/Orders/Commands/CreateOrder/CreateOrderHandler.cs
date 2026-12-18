@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Commands.CreateOrder;
+namespace Microstore.Service.OrderingApplication.Orders.Commands.CreateOrder;
 
 public class CreateOrderHandler
     (IApplicationDbContext dbContext)
@@ -6,7 +6,7 @@ public class CreateOrderHandler
 {
     public async Task<CreateOrderResult> Handle
     (
-        CreateOrderCommand command, 
+        CreateOrderCommand command,
         CancellationToken cancellationToken
     )
     {

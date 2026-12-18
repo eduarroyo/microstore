@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Commands.CreateOrder;
+namespace Microstore.Service.OrderingApplication.Orders.Commands.CreateOrder;
 
 public class CreateOrderCommandValidator : AbstractValidator<CreateOrderCommand>
 {

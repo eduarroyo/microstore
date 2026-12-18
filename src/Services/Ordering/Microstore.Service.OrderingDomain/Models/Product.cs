@@ -1,10 +1,10 @@
-﻿namespace Microstore.Service.OrderingDomain.Models;
+namespace Microstore.Service.OrderingDomain.Models;
 
 public class Product : Entity<ProductId>
 {
     public string Name { get; private set; } = default!;
     public decimal Price { get; private set; } = default!;
-    
+
     public static Product Create(ProductId id, string name, decimal price)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);

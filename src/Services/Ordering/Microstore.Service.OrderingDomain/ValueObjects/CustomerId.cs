@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingDomain.ValueObjects;
+namespace Microstore.Service.OrderingDomain.ValueObjects;
 
 public record CustomerId
 {
@@ -9,7 +9,7 @@ public record CustomerId
     public static CustomerId Of(Guid value)
     {
         //ArgumentNullException.ThrowIfNull(value, nameof(value)); // no-op: value can never be null.
-        if(value == Guid.Empty)
+        if (value == Guid.Empty)
         {
             throw new DomainException("CustomerId cannot be empty");
         }

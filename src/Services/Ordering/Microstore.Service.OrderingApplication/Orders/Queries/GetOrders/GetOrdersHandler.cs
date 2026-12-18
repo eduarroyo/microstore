@@ -1,4 +1,5 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Queries.GetOrders;
+namespace Microstore.Service.OrderingApplication.Orders.Queries.GetOrders;
+
 public class GetOrdersHandler
     (IApplicationDbContext dbContext)
     : IQueryHandler<GetOrdersQuery, GetOrdersResult>
@@ -19,9 +20,9 @@ public class GetOrdersHandler
         (
             new PaginatedResult<OrderDto>
             (
-                pageIndex, 
-                pageSize, 
-                totalCount, 
+                pageIndex,
+                pageSize,
+                totalCount,
                 orders.ToOrderDtoList()
             )
         );

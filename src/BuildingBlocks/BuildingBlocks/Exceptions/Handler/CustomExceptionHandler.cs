@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace BuildingBlocks.Exceptions.Handler;
 
 public class CustomExceptionHandler
-    (ILogger<CustomExceptionHandler> logger) 
+    (ILogger<CustomExceptionHandler> logger)
     : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync
@@ -67,7 +67,7 @@ public class CustomExceptionHandler
         };
 
         problemDetails.Extensions.Add("traceId", httpContext.TraceIdentifier);
-        if(exception is ValidationException validationException)
+        if (exception is ValidationException validationException)
         {
             problemDetails.Extensions.Add("ValidationErrors", validationException.Errors);
         }

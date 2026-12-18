@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Exceptions;
+using BuildingBlocks.Exceptions;
 
 namespace Microstore.Service.BasketApi.Exceptions;
 

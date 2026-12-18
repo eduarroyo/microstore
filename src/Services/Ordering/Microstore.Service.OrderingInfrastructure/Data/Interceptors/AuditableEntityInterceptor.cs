@@ -1,9 +1,10 @@
-﻿namespace Microstore.Service.OrderingInfrastructure.Data.Interceptors;
+namespace Microstore.Service.OrderingInfrastructure.Data.Interceptors;
+
 public class AuditableEntityInterceptor : SaveChangesInterceptor
 {
     public override InterceptionResult<int> SavingChanges
     (
-        DbContextEventData eventData, 
+        DbContextEventData eventData,
         InterceptionResult<int> result
     )
     {
@@ -13,8 +14,8 @@ public class AuditableEntityInterceptor : SaveChangesInterceptor
 
     public override ValueTask<InterceptionResult<int>> SavingChangesAsync
     (
-        DbContextEventData eventData, 
-        InterceptionResult<int> result, 
+        DbContextEventData eventData,
+        InterceptionResult<int> result,
         CancellationToken cancellationToken = default
     )
     {
@@ -26,15 +27,15 @@ public class AuditableEntityInterceptor : SaveChangesInterceptor
     {
         if (context == null) return;
 
-        foreach(EntityEntry<IEntity> entry in context.ChangeTracker.Entries<IEntity>())
+        foreach (EntityEntry<IEntity> entry in context.ChangeTracker.Entries<IEntity>())
         {
-            if(entry.State == EntityState.Added)
+            if (entry.State == EntityState.Added)
             {
                 entry.Entity.CreatedBy = "Microstore";
                 entry.Entity.CreatedAt = DateTime.UtcNow;
             }
 
-            if(entry.State == EntityState.Added || entry.State == EntityState.Modified || entry.HasChangedOwnedEntities())
+            if (entry.State == EntityState.Added || entry.State == EntityState.Modified || entry.HasChangedOwnedEntities())
             {
                 entry.Entity.LastModifiedBy = "Microstore";
                 entry.Entity.LastModified = DateTime.UtcNow;

@@ -1,6 +1,7 @@
-﻿using MediatR;
+using MediatR;
 
 namespace Microstore.Service.OrderingInfrastructure.Data.Interceptors;
+
 public class DispatchDomainEventsInterceptor
     (IMediator mediator)
     : SaveChangesInterceptor

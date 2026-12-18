@@ -1,6 +1,6 @@
-﻿namespace Microstore.Services.CatalogApi.Products.GetProductById;
+namespace Microstore.Services.CatalogApi.Products.GetProductById;
 
-public record GetProductByIdQuery(Guid Id): IQuery<GetProductByIdResult>;
+public record GetProductByIdQuery(Guid Id) : IQuery<GetProductByIdResult>;
 
 public record GetProductByIdResult(Product Product);
 

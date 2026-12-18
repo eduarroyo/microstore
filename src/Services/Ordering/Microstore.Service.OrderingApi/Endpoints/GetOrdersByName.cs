@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApi.Endpoints;
+namespace Microstore.Service.OrderingApi.Endpoints;
 
 // public record GetOrdersByNameRequest(string Name);
 public record GetOrdersByNameResponse(List<OrderDto> Orders);

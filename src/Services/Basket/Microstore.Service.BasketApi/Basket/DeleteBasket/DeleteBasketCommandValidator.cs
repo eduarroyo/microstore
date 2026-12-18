@@ -1,6 +1,6 @@
-﻿namespace Microstore.Service.BasketApi.Basket.GetBasket;
+namespace Microstore.Service.BasketApi.Basket.GetBasket;
 
-public class DeleteBasketCommandValidator: AbstractValidator<DeleteBasketCommand>
+public class DeleteBasketCommandValidator : AbstractValidator<DeleteBasketCommand>
 {
     public DeleteBasketCommandValidator()
     {

@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApi.Endpoints;
+namespace Microstore.Service.OrderingApi.Endpoints;
 
 public record CreateOrderRequest(OrderDto Order);
 public record CreateOrderResponse(Guid OrderId);

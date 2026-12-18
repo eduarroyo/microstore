@@ -1,10 +1,10 @@
-﻿namespace Microstore.Service.BasketApi.Basket.GetBasket;
+namespace Microstore.Service.BasketApi.Basket.GetBasket;
 
 public record StoreBasketRequest(ShoppingCart Cart);
 
 public record StoreBasketResponse(string UserName);
 
-public class StoreBasketEndpoints: ICarterModule
+public class StoreBasketEndpoints : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {

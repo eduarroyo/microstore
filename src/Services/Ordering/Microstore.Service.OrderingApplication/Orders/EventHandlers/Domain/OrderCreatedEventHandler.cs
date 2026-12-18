@@ -1,4 +1,5 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.EventHandlers.Domain;
+namespace Microstore.Service.OrderingApplication.Orders.EventHandlers.Domain;
+
 public class OrderCreatedEventHandler
     (IPublishEndpoint publisher, IFeatureManager featureManager, ILogger<OrderCreatedEventHandler> logger)
     : INotificationHandler<OrderCreatedEvent>

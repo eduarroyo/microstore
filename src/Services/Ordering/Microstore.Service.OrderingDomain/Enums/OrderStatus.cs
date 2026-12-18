@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingDomain.Enums;
+namespace Microstore.Service.OrderingDomain.Enums;
 
 public enum OrderStatus
 {

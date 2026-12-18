@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.BasketApi.Basket.GetBasket;
+namespace Microstore.Service.BasketApi.Basket.GetBasket;
 
 public class StoreBasketCommandValidator : AbstractValidator<StoreBasketCommand>
 {

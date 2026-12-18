@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Messaging.Events;
+using BuildingBlocks.Messaging.Events;
 using Microstore.Service.OrderingApplication.Orders.Commands.CreateOrder;
 
 namespace Microstore.Service.OrderingApplication.Orders.EventHandlers.Integration;
