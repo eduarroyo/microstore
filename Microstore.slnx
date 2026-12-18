@@ -16,6 +16,10 @@
     <File Path="LICENSE" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/Elementos de la solución/.github/" />
+  <Folder Name="/Elementos de la solución/.github/workfows/">
+    <File Path=".github/workflows/build.yaml" />
+  </Folder>
   <Folder Name="/iac/">
     <Project Path="iac/Microstore.AppHost/Microstore.AppHost.csproj" Id="91b4091f-3afa-4aaf-83bd-31a94f9440ab" />
   </Folder>
