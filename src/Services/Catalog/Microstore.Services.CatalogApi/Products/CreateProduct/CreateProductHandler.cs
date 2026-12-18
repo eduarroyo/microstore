@@ -11,7 +11,7 @@ public record CreateProductCommand
 
 public record CreateProductResult(Guid Id);
 
-internal class CreateProductCommandHandler
+internal sealed class CreateProductCommandHandler
     (IDocumentSession session)
     : ICommandHandler<CreateProductCommand, CreateProductResult>
 {
