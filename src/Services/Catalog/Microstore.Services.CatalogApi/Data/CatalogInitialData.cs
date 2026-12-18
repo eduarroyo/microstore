@@ -16,7 +16,7 @@ public class CatalogInitialData : IInitialData
         await session.SaveChangesAsync(cancellation);
     }
 
-    private static IEnumerable<Product> GetPreconfiguredProducts() => new List<Product>()
+    private static List<Product> GetPreconfiguredProducts() => new List<Product>()
     {
         new Product()
         {
