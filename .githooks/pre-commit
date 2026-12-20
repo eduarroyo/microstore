@@ -1,11 +1,3 @@
 #!/bin/sh
 
-set -eu
-
-echo "Checking whitespace..."
-dotnet format whitespace Microstore.slnx --verify-no-changes --no-restore
-
-echo "Checking code style..."
-dotnet format style Microstore.slnx --verify-no-changes --no-restore
-
-echo "Pre-commit checks passed."
+exec powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(dirname "$0")/ps-pre-commit.ps1" "$@"

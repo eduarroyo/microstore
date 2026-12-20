@@ -17,7 +17,9 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/Elementos de la solución/.githooks/">
+    <File Path=".githooks/bash-pre-commit" />
     <File Path=".githooks/pre-commit" />
+    <File Path=".githooks/ps-pre-commit.ps1" />
   </Folder>
   <Folder Name="/Elementos de la solución/.github/">
     <File Path=".gitattributes" />
