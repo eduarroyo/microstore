@@ -1,4 +1,5 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Queries.GetOrders;
+namespace Microstore.Service.OrderingApplication.Orders.Queries.GetOrders;
+
 public record GetOrdersQuery(PaginationRequest PaginationRequest)
     : IQuery<GetOrdersResult>;
 

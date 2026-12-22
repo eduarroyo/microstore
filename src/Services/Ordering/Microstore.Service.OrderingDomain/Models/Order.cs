@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingDomain.Models;
+namespace Microstore.Service.OrderingDomain.Models;
 
 public class Order : Aggregate<OrderId>
 {
@@ -30,13 +30,13 @@ public class Order : Aggregate<OrderId>
         {
             Id = orderId,
             CustomerId = customerId,
-            OrderName = orderName, 
+            OrderName = orderName,
             ShippingAddress = shippingAddress,
             BillingAddress = billingAddress,
             Payment = payment,
             Status = OrderStatus.Pending
         };
-        
+
         order.AddDomainEvent(new OrderCreatedEvent(order));
 
         return order;
@@ -44,10 +44,10 @@ public class Order : Aggregate<OrderId>
 
     public void Update
     (
-        OrderName orderName, 
-        Address shippingAddress, 
-        Address billingAddress, 
-        Payment payment, 
+        OrderName orderName,
+        Address shippingAddress,
+        Address billingAddress,
+        Payment payment,
         OrderStatus orderStatus
     )
     {

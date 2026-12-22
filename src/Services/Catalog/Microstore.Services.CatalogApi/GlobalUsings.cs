@@ -1,4 +1,4 @@
-﻿global using BuildingBlocks.Behaviours;
+global using BuildingBlocks.Behaviours;
 global using BuildingBlocks.CQRS;
 global using BuildingBlocks.Exceptions;
 global using BuildingBlocks.Exceptions.Handler;

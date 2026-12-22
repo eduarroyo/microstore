@@ -1,6 +1,6 @@
-﻿namespace Microstore.Services.CatalogApi.Products.GetProductsByCategory;
+namespace Microstore.Services.CatalogApi.Products.GetProductsByCategory;
 
-public record GetProductsByCategoryQuery(string Category): IQuery<GetProductsByCategoryResult>;
+public record GetProductsByCategoryQuery(string Category) : IQuery<GetProductsByCategoryResult>;
 
 public record GetProductsByCategoryResult(IEnumerable<Product> Products);
 
@@ -12,7 +12,7 @@ public class GetProductsByCategoryQueryHandler
     {
         IEnumerable<Product> products = await session.Query<Product>()
             .Where(p => p.Category.Contains(query.Category))
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
         return new GetProductsByCategoryResult(products);
     }
 }

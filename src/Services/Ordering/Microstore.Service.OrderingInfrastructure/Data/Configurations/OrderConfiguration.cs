@@ -1,6 +1,6 @@
-﻿namespace Microstore.Service.OrderingInfrastructure.Data.Configurations;
+namespace Microstore.Service.OrderingInfrastructure.Data.Configurations;
 
-public class OrderConfiguration 
+public class OrderConfiguration
     : IEntityTypeConfiguration<Order>
 {
     public void Configure(EntityTypeBuilder<Order> builder)
@@ -47,7 +47,7 @@ public class OrderConfiguration
 
         builder.ComplexProperty
         (
-            o => o.ShippingAddress, 
+            o => o.ShippingAddress,
             addressBuilder =>
             {
                 addressBuilder
@@ -125,7 +125,7 @@ public class OrderConfiguration
 
         builder.ComplexProperty
         (
-            o => o.Payment, 
+            o => o.Payment,
             paymentBuilder =>
             {
                 paymentBuilder
@@ -137,16 +137,16 @@ public class OrderConfiguration
                     .Property(p => p.CardNumber)
                     .HasMaxLength(24)
                     .IsRequired();
-                
+
                 paymentBuilder
                     .Property(p => p.Expiration)
                     .HasMaxLength(10);
-                
+
                 paymentBuilder
                     .Property(p => p.CVV)
                     .HasMaxLength(3)
                     .IsRequired();
-                
+
                 paymentBuilder
                     .Property(p => p.PaymentMethod);
             }

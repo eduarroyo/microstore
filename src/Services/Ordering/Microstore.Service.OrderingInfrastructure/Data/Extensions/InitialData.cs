@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingInfrastructure.Data.Extensions;
+namespace Microstore.Service.OrderingInfrastructure.Data.Extensions;
 
 internal static class InitialData
 {
@@ -18,14 +18,14 @@ internal static class InitialData
             Product.Create(ProductId.Of(new Guid("636c97a1-499d-4a6f-bde9-0c6d380b76fb")), "Xiaomi Mi", 450)
         };
 
-    public static IEnumerable<Order> OrdersWithItems 
+    public static IEnumerable<Order> OrdersWithItems
     {
         get
         {
             Address addr1 = Address.Of("Sonia", "Thompson", "sonia@fakemail.com", "Fake Street 123", "USA", "Springfield", "12345");
             Address addr2 = Address.Of("John", "McFake", "john@fakemail.com", "Fake Avenue 333", "Mexico", "Chihuahua", "43243");
             Payment payment1 = Payment.Of("Sonia", "11111111111", "12/28", "111", 1);
-            Payment payment2 = Payment.Of("John",  "22222222222", "6/29", "222", 2);
+            Payment payment2 = Payment.Of("John", "22222222222", "6/29", "222", 2);
             Order order1 = Order.Create
             (
                 OrderId.Of(Guid.NewGuid()),

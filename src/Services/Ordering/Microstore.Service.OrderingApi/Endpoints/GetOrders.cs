@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApi.Endpoints;
+namespace Microstore.Service.OrderingApi.Endpoints;
 
 //public record class GetOrdersResponse(PaginationRequest PaginationRequest);
 public record class GetOrdersResponse(PaginatedResult<OrderDto> Orders);
@@ -6,7 +6,7 @@ public class GetOrders : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/orders", async([AsParameters] PaginationRequest request, ISender sender) =>
+        app.MapGet("/orders", async ([AsParameters] PaginationRequest request, ISender sender) =>
         {
             GetOrdersQuery query = new(request);
             GetOrdersResult result = await sender.Send(query);

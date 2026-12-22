@@ -1,4 +1,4 @@
-﻿namespace Microstore.Services.CatalogApi.Products.CreateProduct;
+namespace Microstore.Services.CatalogApi.Products.CreateProduct;
 
 public record CreateProductRequest
 (

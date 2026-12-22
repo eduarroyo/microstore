@@ -8,8 +8,24 @@
     <Project Path="src/BuildingBlocks/Microstore.ServiceDefaults/Microstore.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/Elementos de la solución/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="aspire.config.json" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Elementos de la solución/.githooks/">
+    <File Path=".githooks/bash-pre-commit" />
+    <File Path=".githooks/pre-commit" />
+    <File Path=".githooks/ps-pre-commit.ps1" />
+  </Folder>
+  <Folder Name="/Elementos de la solución/.github/">
+    <File Path=".gitattributes" />
+  </Folder>
+  <Folder Name="/Elementos de la solución/.github/workfows/">
+    <File Path=".github/workflows/build.yaml" />
   </Folder>
   <Folder Name="/iac/">
     <Project Path="iac/Microstore.AppHost/Microstore.AppHost.csproj" Id="91b4091f-3afa-4aaf-83bd-31a94f9440ab" />

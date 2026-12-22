@@ -1,4 +1,5 @@
-﻿namespace Microstore.Service.OrderingApplication.Data;
+namespace Microstore.Service.OrderingApplication.Data;
+
 public interface IApplicationDbContext
 {
     DbSet<Customer> Customers { get; }

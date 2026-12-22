@@ -1,7 +1,7 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Commands.UpdateOrder;
+namespace Microstore.Service.OrderingApplication.Orders.Commands.UpdateOrder;
 
-public class UpdateOrderCommandValidator :AbstractValidator<UpdateOrderCommand>
-{ 
+public class UpdateOrderCommandValidator : AbstractValidator<UpdateOrderCommand>
+{
     public UpdateOrderCommandValidator()
     {
         RuleFor(x => x.Order.Id).NotEmpty().WithMessage("Id is required");

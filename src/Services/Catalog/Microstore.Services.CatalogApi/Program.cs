@@ -23,7 +23,7 @@ builder.Services
     })
     .UseLightweightSessions();
 
-if(builder.Environment.IsDevelopment())
+if (builder.Environment.IsDevelopment())
 {
     builder.Services.InitializeMartenWith<CatalogInitialData>();
 }
@@ -40,7 +40,7 @@ app.MapDefaultEndpoints();
 // Configure the HTTP request pipeline.
 app.MapCarter();
 
-app.UseHealthChecks("/health", 
+app.UseHealthChecks("/health",
     new HealthCheckOptions
     {
         ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse

@@ -1,4 +1,4 @@
-﻿using Microstore.Service.BasketApi.Data;
+using Microstore.Service.BasketApi.Data;
 
 namespace Microstore.Service.BasketApi.Basket.GetBasket;
 

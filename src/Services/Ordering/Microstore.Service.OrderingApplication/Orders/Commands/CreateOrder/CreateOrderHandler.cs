@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Commands.CreateOrder;
+namespace Microstore.Service.OrderingApplication.Orders.Commands.CreateOrder;
 
 public class CreateOrderHandler
     (IApplicationDbContext dbContext)
@@ -6,7 +6,7 @@ public class CreateOrderHandler
 {
     public async Task<CreateOrderResult> Handle
     (
-        CreateOrderCommand command, 
+        CreateOrderCommand command,
         CancellationToken cancellationToken
     )
     {
@@ -21,7 +21,7 @@ public class CreateOrderHandler
         return new CreateOrderResult(order.Id.Value);
     }
 
-    private Order CreateNewOrder(OrderDto orderDto)
+    private static Order CreateNewOrder(OrderDto orderDto)
     {
         Address shippingAddres = Address.Of
         (

@@ -1,5 +1,6 @@
-﻿namespace Microstore.Service.OrderingDomain.Abstractions;
-public abstract class Entity<T>: IEntity<T>
+namespace Microstore.Service.OrderingDomain.Abstractions;
+
+public abstract class Entity<T> : IEntity<T>
 {
     public T Id { get; set; } = default!;
     public DateTime? CreatedAt { get; set; }

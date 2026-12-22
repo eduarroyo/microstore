@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.DiscountGrpc.Data;
+namespace Microstore.Service.DiscountGrpc.Data;
 
 public static class Extensions
 {

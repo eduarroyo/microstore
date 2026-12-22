@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingDomain.Abstractions;
+namespace Microstore.Service.OrderingDomain.Abstractions;
 
 public abstract class Aggregate<TId> : Entity<TId>, IAggregate<TId>
 {

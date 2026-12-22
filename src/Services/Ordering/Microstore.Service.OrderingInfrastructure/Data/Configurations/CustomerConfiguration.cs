@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingInfrastructure.Data.Configurations;
+namespace Microstore.Service.OrderingInfrastructure.Data.Configurations;
 
 public class CustomerConfiguration
     : IEntityTypeConfiguration<Customer>

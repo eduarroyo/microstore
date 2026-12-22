@@ -1,4 +1,5 @@
-﻿namespace BuildingBlocks.Messaging.MassTransit;
-internal class MessageBrokerSettings
+namespace BuildingBlocks.Messaging.MassTransit;
+
+internal sealed class MessageBrokerSettings
 {
 }

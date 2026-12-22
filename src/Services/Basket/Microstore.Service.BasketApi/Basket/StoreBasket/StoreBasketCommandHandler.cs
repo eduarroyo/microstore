@@ -1,8 +1,8 @@
-﻿using Microstore.Service.DiscountGrpc;
+using Microstore.Service.DiscountGrpc;
 
 namespace Microstore.Service.BasketApi.Basket.GetBasket;
 
-public record StoreBasketCommand(ShoppingCart Cart): ICommand<StoreBasketResult>;
+public record StoreBasketCommand(ShoppingCart Cart) : ICommand<StoreBasketResult>;
 public record StoreBasketResult(string UserName);
 
 public class StoreBasketCommandHandler
@@ -18,8 +18,8 @@ public class StoreBasketCommandHandler
 
     private static async Task DeductDiscount
     (
-        ShoppingCart cart, 
-        DiscountProtoService.DiscountProtoServiceClient discountClient, 
+        ShoppingCart cart,
+        DiscountProtoService.DiscountProtoServiceClient discountClient,
         CancellationToken cancellationToken
     )
     {

@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -6,10 +6,25 @@ using Microsoft.Extensions.Logging;
 
 namespace BuildingBlocks.Exceptions.Handler;
 
-public class CustomExceptionHandler
-    (ILogger<CustomExceptionHandler> logger) 
+public partial class CustomExceptionHandler
+(
+    ILogger<CustomExceptionHandler> logger
+)
     : IExceptionHandler
 {
+    [LoggerMessage
+    (
+        EventId = 1,
+        Level = LogLevel.Error,
+        Message = "Time of occurrence {Time}"
+    )]
+    private static partial void LogHandledError
+    (
+        ILogger logger,
+        Exception exception,
+        DateTime time
+    );
+
     public async ValueTask<bool> TryHandleAsync
     (
         HttpContext httpContext,
@@ -17,12 +32,7 @@ public class CustomExceptionHandler
         CancellationToken cancellationToken
     )
     {
-        logger.LogError
-        (
-            exception,
-            "Error Message: {exceptionMessage}, Time of occurrence {time}",
-            exception.Message, DateTime.UtcNow
-        );
+        LogHandledError(logger, exception, DateTime.UtcNow);
 
         (string Detail, string Title, int StatusCode) details = exception switch
         {
@@ -67,7 +77,7 @@ public class CustomExceptionHandler
         };
 
         problemDetails.Extensions.Add("traceId", httpContext.TraceIdentifier);
-        if(exception is ValidationException validationException)
+        if (exception is ValidationException validationException)
         {
             problemDetails.Extensions.Add("ValidationErrors", validationException.Errors);
         }

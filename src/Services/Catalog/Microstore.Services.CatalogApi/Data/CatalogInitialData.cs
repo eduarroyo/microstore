@@ -1,22 +1,22 @@
-﻿using Marten.Schema;
+using Marten.Schema;
 
 namespace Microstore.Services.CatalogApi.Data;
 
 public class CatalogInitialData : IInitialData
 {
-    public async Task Populate(IDocumentStore store, CancellationToken cancellationToken)
+    public async Task Populate(IDocumentStore store, CancellationToken cancellation)
     {
         using IDocumentSession session = store.LightweightSession();
-        if(await session.Query<Product>().AnyAsync())
+        if (await session.Query<Product>().AnyAsync(cancellation))
         {
             return;
         }
 
         session.Store<Product>(GetPreconfiguredProducts());
-        await session.SaveChangesAsync(cancellationToken);
+        await session.SaveChangesAsync(cancellation);
     }
 
-    private IEnumerable<Product> GetPreconfiguredProducts() => new List<Product>()
+    private static List<Product> GetPreconfiguredProducts() => new List<Product>()
     {
         new Product()
         {

@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Commands.DeleteOrder;
+namespace Microstore.Service.OrderingApplication.Orders.Commands.DeleteOrder;
 
 public class DeleteOrderCommandValidator : AbstractValidator<DeleteOrderCommand>
 {

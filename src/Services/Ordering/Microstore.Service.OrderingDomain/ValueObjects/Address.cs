@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingDomain.ValueObjects;
+namespace Microstore.Service.OrderingDomain.ValueObjects;
 
 public record Address
 {

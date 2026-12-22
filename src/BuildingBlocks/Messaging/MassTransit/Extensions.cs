@@ -1,14 +1,15 @@
-﻿using MassTransit;
+using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
 namespace BuildingBlocks.Messaging.MassTransit;
+
 public static class Extensions
 {
     public static IServiceCollection AddMessageBroker
     (
-        this IServiceCollection services, 
+        this IServiceCollection services,
         IConfiguration configuration,
         Assembly? assembly = null
     )
@@ -25,7 +26,7 @@ public static class Extensions
                 configurator.ConfigureEndpoints(context);
             });
         });
-        
+
         return services;
     }
 }

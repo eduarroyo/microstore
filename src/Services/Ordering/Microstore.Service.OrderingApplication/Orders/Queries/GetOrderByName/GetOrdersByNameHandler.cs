@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Queries.GetOrderByName;
+namespace Microstore.Service.OrderingApplication.Orders.Queries.GetOrderByName;
 
 public class GetOrdersByNameHandler
     (IApplicationDbContext dbContext)

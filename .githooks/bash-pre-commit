@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Get staged C# files (added, copied, modified or renamed).
+mapfile -d '' -t files < <(
+    git diff --cached --name-only -z --diff-filter=ACMR -- '*.cs'
+)
+
+# Nothing to check.
+if [ ${#files[@]} -eq 0 ]; then
+    echo "No staged C# files to check."
+    exit 0
+fi
+
+echo "Checking ${#files[@]} staged C# file(s)..."
+
+echo "Checking whitespace..."
+dotnet format whitespace Microstore.slnx \
+    --verify-no-changes \
+    --no-restore \
+    --include "${files[@]}"
+
+echo "Checking code style..."
+dotnet format style Microstore.slnx \
+    --verify-no-changes \
+    --no-restore \
+    --include "${files[@]}"
+
+echo "Pre-commit checks passed."

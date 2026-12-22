@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.BasketApi.Dtos;
+namespace Microstore.Service.BasketApi.Dtos;
 
 public class BasketCheckoutDto
 {

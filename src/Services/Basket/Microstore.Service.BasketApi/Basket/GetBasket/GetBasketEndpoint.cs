@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.BasketApi.Basket.GetBasket;
+namespace Microstore.Service.BasketApi.Basket.GetBasket;
 
 //public record GetBasketRequest(string UserName);
 
@@ -8,7 +8,7 @@ public class GetBasketEndpoints : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/basket/{userName}", async(string userName, ISender sender) =>
+        app.MapGet("/basket/{userName}", async (string userName, ISender sender) =>
         {
             GetBasketResult result = await sender.Send(new GetBasketQuery(userName));
             GetBasketResponse response = result.Adapt<GetBasketResponse>();

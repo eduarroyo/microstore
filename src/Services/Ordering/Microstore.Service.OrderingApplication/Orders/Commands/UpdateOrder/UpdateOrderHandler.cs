@@ -1,4 +1,5 @@
-﻿namespace Microstore.Service.OrderingApplication.Orders.Commands.UpdateOrder;
+namespace Microstore.Service.OrderingApplication.Orders.Commands.UpdateOrder;
+
 public class UpdateOrderHandler
     (IApplicationDbContext dbContext)
     : ICommandHandler<UpdateOrderCommand, UpdateOrderResult>
@@ -9,7 +10,7 @@ public class UpdateOrderHandler
         OrderId orderId = OrderId.Of(command.Order.Id);
         Order? order = await dbContext.Orders
             .FindAsync([orderId], cancellationToken);
-        if(order is null)
+        if (order is null)
         {
             throw new OrderNotFoundException(command.Order.Id);
         }
@@ -24,7 +25,7 @@ public class UpdateOrderHandler
         return new UpdateOrderResult(true);
     }
 
-    private void UpdateOrderWithNewValues(Order original, OrderDto orderDto)
+    private static void UpdateOrderWithNewValues(Order original, OrderDto orderDto)
     {
         Address shippingAddres = Address.Of
         (

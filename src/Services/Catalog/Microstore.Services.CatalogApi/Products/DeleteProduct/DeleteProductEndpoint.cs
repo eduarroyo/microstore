@@ -1,4 +1,4 @@
-﻿namespace Microstore.Services.CatalogApi.Products.GetProductById;
+namespace Microstore.Services.CatalogApi.Products.GetProductById;
 
 //public record DeleteProductRequest();
 public record DeleteProductResponse(Product Product);

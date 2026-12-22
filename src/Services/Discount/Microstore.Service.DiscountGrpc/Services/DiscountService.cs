@@ -1,24 +1,72 @@
-﻿using Grpc.Core;
+using Grpc.Core;
 using Mapster;
 using Microstore.Service.DiscountGrpc.Models;
 
 namespace Microstore.Service.DiscountGrpc.Services;
 
-public class DiscountService
+public partial class DiscountService
     (DiscountContext dbContext, ILogger<DiscountService> logger)
     : DiscountProtoService.DiscountProtoServiceBase
 {
+    [LoggerMessage
+    (
+        EventId = 1,
+        Level = LogLevel.Information,
+        Message = "Discount is retrieved for ProductName: {productName}, Amount: {amount}"
+    )]
+    private static partial void LogDiscountRetrieved
+    (
+        ILogger logger,
+        string productName,
+        int amount
+    );
+
+    [LoggerMessage
+    (
+        EventId = 2,
+        Level = LogLevel.Information,
+        Message = "Discount is successfully created. ProductName: {productName}"
+    )]
+    private static partial void LogDiscountCreated
+    (
+        ILogger logger,
+        string productName
+    );
+
+    [LoggerMessage
+    (
+        EventId = 3,
+        Level = LogLevel.Information,
+        Message = "Discount is successfully updated. ProductName: {productName}"
+    )]
+    private static partial void LogDiscountUpdated
+    (
+        ILogger logger,
+        string productName
+    );
+
+    [LoggerMessage
+    (
+        EventId = 4,
+        Level = LogLevel.Information,
+        Message = "Discount is successfully deleted. ProductName: {productName}"
+    )]
+    private static partial void LogDiscountDeleted
+    (
+        ILogger logger,
+        string productName
+    );
+
     public override async Task<CouponModel> GetDiscount(GetDiscountRequest request, ServerCallContext context)
     {
         Coupon? coupon = await dbContext.Coupons
             .FirstOrDefaultAsync(c => c.ProductName == request.ProductName);
-        if(coupon is null)
+        if (coupon is null)
         {
             coupon = new Coupon { ProductName = "No Discount", Amount = 0, Description = "No Discount Desc" };
         }
 
-        logger.LogInformation("Discount is retrieved for ProductName: {productName}, Amount: {amount}",
-                                coupon.ProductName, coupon.Amount);
+        LogDiscountRetrieved(logger, coupon.ProductName, coupon.Amount);
 
         CouponModel couponModel = coupon.Adapt<CouponModel>();
         return couponModel;
@@ -27,7 +75,7 @@ public class DiscountService
     public override async Task<CouponModel> CreateDiscount(CreateDiscountRequest request, ServerCallContext context)
     {
         Coupon coupon = request.Coupon.Adapt<Coupon>();
-        if(coupon is null)
+        if (coupon is null)
         {
             throw new RpcException(new Status(StatusCode.InvalidArgument, "Invalid coupon"));
         }
@@ -35,7 +83,7 @@ public class DiscountService
         await dbContext.Coupons.AddAsync(coupon);
         await dbContext.SaveChangesAsync();
 
-        logger.LogInformation("Discount is successfully created. ProductName: {productName}", coupon.ProductName);
+        LogDiscountCreated(logger, coupon.ProductName);
         CouponModel couponModel = coupon.Adapt<CouponModel>();
         return couponModel;
     }
@@ -51,7 +99,7 @@ public class DiscountService
         dbContext.Coupons.Update(coupon);
         await dbContext.SaveChangesAsync();
 
-        logger.LogInformation("Discount is successfully updated. ProductName: {productName}", coupon.ProductName);
+        LogDiscountUpdated(logger, coupon.ProductName);
         CouponModel couponModel = coupon.Adapt<CouponModel>();
         return couponModel;
     }
@@ -67,7 +115,7 @@ public class DiscountService
         dbContext.Coupons.Remove(coupon);
         await dbContext.SaveChangesAsync();
 
-        logger.LogInformation("Discount is successfully deleted. ProductName: {productName}", request.ProductName);
+        LogDiscountDeleted(logger, request.ProductName);
         return new DeleteDiscountResponse { Success = true };
     }
 

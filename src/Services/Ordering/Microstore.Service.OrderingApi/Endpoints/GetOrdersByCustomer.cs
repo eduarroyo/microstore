@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApi.Endpoints;
+namespace Microstore.Service.OrderingApi.Endpoints;
 
 // public record GetOrdersByCustomerRequest(Guid CustomerId);
 public record class GetOrdersByCustomerResponse(List<OrderDto> Orders);

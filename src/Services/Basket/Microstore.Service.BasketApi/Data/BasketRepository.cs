@@ -1,7 +1,7 @@
-﻿namespace Microstore.Service.BasketApi.Data;
+namespace Microstore.Service.BasketApi.Data;
 
 public class BasketRepository
-    (IDocumentSession Session) 
+    (IDocumentSession Session)
     : IBasketRepository
 {
     public async Task<ShoppingCart> GetBasket(string userName, CancellationToken cancellationToken = default)

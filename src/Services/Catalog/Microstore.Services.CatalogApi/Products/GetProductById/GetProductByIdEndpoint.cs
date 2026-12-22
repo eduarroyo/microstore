@@ -1,4 +1,4 @@
-﻿namespace Microstore.Services.CatalogApi.Products.GetProductById;
+namespace Microstore.Services.CatalogApi.Products.GetProductById;
 
 //public record GetProductByIdRequest();
 public record GetProductByIdResponse(Product Product);

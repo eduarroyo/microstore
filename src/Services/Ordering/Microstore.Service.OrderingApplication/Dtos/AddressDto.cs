@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.OrderingApplication.Dtos;
+namespace Microstore.Service.OrderingApplication.Dtos;
 
 public record AddressDto
 (

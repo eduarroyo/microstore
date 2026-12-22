@@ -1,6 +1,3 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
-
 name: build
 
 on:
@@ -12,33 +9,31 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: /home/runner/work
-
     steps:
-    - name: Checkout
-      uses: actions/checkout@v7
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v6
-      with:
-        dotnet-version: 11.0.x
-    - name: Check path
-      run: | 
-          echo "pwd"
-          pwd
-          echo "ls -l /home/runner/work/microstore/microstore/Microstore.slnx"
-          ls -l /home/runner/work/microstore/microstore/Microstore.slnx
-          echo "ls -l /home/runner/work/microstore/microstore/iac"
-          ls -l /home/runner/work/microstore/microstore/iac
-          echo "ls -l /home/runner/work/microstore/microstore/iac/Microstore.AppHost"
-          ls -l /home/runner/work/microstore/microstore/iac/Microstore.AppHost
-    - name: Restore dependencies
-      run: dotnet restore /home/runner/work/microstore/microstore/Microstore.slnx
-    - name: Build
-      run: dotnet build --no-restore /home/runner/work/microstore/microstore/Microstore.slnx
-    - name: Test
-      run: dotnet test --no-build --verbosity normal /home/runner/work/microstore/microstore/Microstore.slnx
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore Microstore.slnx
+
+      - name: Verify whitespace
+        run: dotnet format whitespace Microstore.slnx --verify-no-changes --no-restore
+
+      - name: Verify code style
+        run: dotnet format style Microstore.slnx --verify-no-changes --no-restore
+
+      - name: Verify analyzers
+        run: dotnet format analyzers Microstore.slnx --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build Microstore.slnx --no-restore
+
+      - name: Test
+        run: dotnet test Microstore.slnx --no-build --no-restore --verbosity normal

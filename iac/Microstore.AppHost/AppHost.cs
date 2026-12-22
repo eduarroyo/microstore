@@ -43,7 +43,7 @@ IResourceBuilder<DotnetProjectResource> discountGrpc = builder
     .WithEndpoint(port: 8080, targetPort: 9080, "grpc");
 
 string basketServicePath = Path.Combine(servicesBasePath, "Basket", "Microstore.Service.BasketApi", "Microstore.Service.BasketApi.csproj");
-IResourceBuilder <DotnetProjectResource> basketApi = builder
+IResourceBuilder<DotnetProjectResource> basketApi = builder
     .AddDotnetProject("microstore-service-basketapi", basketServicePath)
     .WithReference(redis)
     .WithReference(discountGrpc)
@@ -62,7 +62,7 @@ IResourceBuilder<DotnetProjectResource> orderingApi = builder
     .WaitFor(orderingDb);
 
 string yarpApiGatewayServicePath = Path.Combine("..", "..", "src", "ApiGateways", "Microstore.ApiGateways.YarpApiGateway", "Microstore.ApiGateways.YarpApiGateway.csproj");
-IResourceBuilder <DotnetProjectResource> apiGateway = builder
+IResourceBuilder<DotnetProjectResource> apiGateway = builder
     .AddDotnetProject("microstore-apigateway", yarpApiGatewayServicePath)
     .WithEnvironment("ReverseProxy__Clusters__catalog-cluster__Destinations__default__Address", catalogApi.GetEndpoint("https"))
     .WithEnvironment("ReverseProxy__Clusters__basket-cluster__Destinations__default__Address", basketApi.GetEndpoint("https"))

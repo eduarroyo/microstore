@@ -1,4 +1,4 @@
-﻿namespace Microstore.Service.DiscountGrpc.Models;
+namespace Microstore.Service.DiscountGrpc.Models;
 
 public class Coupon
 {
